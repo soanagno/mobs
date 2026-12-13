@@ -1,0 +1,65 @@
+{
+  "problem": "kolmogorov",
+  "mode": "inverse",
+  "precision": "float64",
+  "noisy": true,
+  "modes": 192,
+  "spatial_points": 640,
+  "time_window": [
+    0.0,
+    1.96
+  ],
+  "blocks_per_observation_interval": 10,
+  "coefficient_names": [
+    "nu",
+    "forcing_sine",
+    "forcing_cosine"
+  ],
+  "initial_coefficients": [
+    0.0002,
+    1.5,
+    0.5
+  ],
+  "control": {
+    "coefficients": [
+      0.0001,
+      2.0,
+      0.0
+    ]
+  },
+  "sensor_data": "data/kolmogorov/observations_noise5.npz",
+  "sensor_sha256": "f433d1421ce7d3f498fb67bc078e615308c02eaca0c4ed40791b806fd3358758",
+  "outer": {},
+  "quadrature": {
+    "degree": 3,
+    "time_nodes": 4,
+    "inner_maxiter": 500,
+    "inner_gradient_tolerance": 1e-06,
+    "max_inner_defect": 0.0005,
+    "sensitivity_tol": 0.0001,
+    "krylov_precision": "float32",
+    "trajectory_device_cache_mib": 512,
+    "sensitivity_linear_margin": 2.0,
+    "warm_sensitivities": true
+  },
+  "numerical": {
+    "integrator": "ETDRK4",
+    "steps_per_block": 12
+  },
+  "prefix_ends": [
+    0.098,
+    0.49,
+    1.96
+  ],
+  "stage_gradient_tolerances": [
+    1e-06,
+    1e-06,
+    1e-06
+  ],
+  "noise": {
+    "fraction_of_clean_population_sd": 0.05,
+    "sigma": 0.039805208783253734,
+    "seed": 20260716
+  },
+  "description": "5% noisy 3-stage 800-observation inverse fit: 400 slabs vs 4800-step ETDRK4."
+}

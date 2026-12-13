@@ -1,0 +1,40 @@
+{
+  "problem": "ks",
+  "mode": "inverse",
+  "precision": "float64",
+  "noisy": false,
+  "modes": 128,
+  "spatial_points": 512,
+  "initial_coefficients": [
+    5.0,
+    0.5,
+    0.002
+  ],
+  "observations": 500,
+  "sensor_data": "data/ks/clean500_scattered.npz",
+  "sensor_sha256": "f393494b5ad86492eee4bb5888fcdc071056fa39c000cb13b9b17bec6cbb6b34",
+  "prefix_ends": [
+    0.04,
+    1.0
+  ],
+  "stage_gradient_tolerances": [
+    1e-12,
+    1e-07
+  ],
+  "outer": {},
+  "quadrature": {
+    "degree": 7,
+    "time_nodes": 8,
+    "slabs_per_unit_time": 100,
+    "spatial_points": 513,
+    "observations_per_slab_capacity": 16,
+    "inner_maxiter": 500,
+    "inner_gradient_tolerance": 1e-10,
+    "max_inner_defect": 0.001,
+    "sensitivity_tol": 1e-07
+  },
+  "numerical": {
+    "step_rate": 4000
+  },
+  "description": "4x coarser ETDRK4 ablation (4000 steps) on clean 500-observation KS inverse task."
+}

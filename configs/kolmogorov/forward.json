@@ -1,0 +1,49 @@
+{
+  "problem": "kolmogorov",
+  "mode": "forward",
+  "precision": "float64",
+  "noisy": false,
+  "modes": 192,
+  "spatial_points": 640,
+  "time_window": [
+    0.0,
+    1.96
+  ],
+  "blocks_per_observation_interval": 10,
+  "coefficient_names": [
+    "nu",
+    "forcing_sine",
+    "forcing_cosine"
+  ],
+  "initial_coefficients": [
+    0.0002,
+    1.5,
+    0.5
+  ],
+  "control": {
+    "coefficients": [
+      0.0001,
+      2.0,
+      0.0
+    ]
+  },
+  "sensor_data": "data/kolmogorov/observations.npz",
+  "sensor_sha256": "3931a73c9bb6b424f91651357cdf2fc361a0c28b8ccf18318bde33b341836a8f",
+  "outer": {},
+  "quadrature": {
+    "degree": 3,
+    "time_nodes": 4,
+    "inner_maxiter": 500,
+    "inner_gradient_tolerance": 0.0001,
+    "max_inner_defect": 0.0005,
+    "sensitivity_tol": 1e-07,
+    "krylov_precision": "float32",
+    "trajectory_device_cache_mib": 512
+  },
+  "numerical": {
+    "integrator": "ETDRK4",
+    "steps_per_block": 24,
+    "checkpoint_blocks_per_observation_interval": 5
+  },
+  "description": "400 slabs (degree 3, 4 Gauss collocation nodes, float32 Krylov) vs 4800-step ETDRK4."
+}

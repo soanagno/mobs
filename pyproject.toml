@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mobs"
+version = "1.0.0"
+description = "Meshfree Optimization-Based Solvers (MOBS) for forward and inverse PDE benchmarks"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Sokratis J. Anagnostopoulos" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "contourpy>=1.2",
+    "jax>=0.4.30",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pillow>=10.0",
+    "scikit-fem>=10.0",
+    "scipy>=1.14",
+    "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+include = ["mobs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+exclude = ["results"]

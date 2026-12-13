@@ -1,0 +1,23 @@
+{
+  "problem": "stokes",
+  "mode": "inverse",
+  "precision": "float64",
+  "noisy": false,
+  "observations": "data/stokes/observations.npz",
+  "observations_sha256": "69f7fec44cf2ce4c10ae5d84bfa0a0b671b4e7f694001b702a5667c5b2985ff6",
+  "parameterization": "alpha = 0.15 + q, 0.05 < alpha < 0.5",
+  "stage_gradient_tolerances": [
+    1e-09
+  ],
+  "outer": {},
+  "quadrature": {
+    "inner_gradient_tolerance": 1e-10,
+    "max_inner_defect": 1e-07,
+    "sensitivity_tol": 1e-08
+  },
+  "numerical": {
+    "nrefs": 2,
+    "nz": 16,
+    "intorder": 4
+  }
+}

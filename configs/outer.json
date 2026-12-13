@@ -1,0 +1,22 @@
+{
+  "outer": {
+    "method": "Trust-region Gauss-Newton on least-squares data loss with audited sensitivities",
+    "maxiter": 40,
+    "max_calls": 400,
+    "radius_initial": 0.25,
+    "radius_maximum": 4.0,
+    "radius_grow": 2.0,
+    "radius_shrink": 0.25,
+    "max_rejections": 5,
+    "sufficient_decrease": 0.0001,
+    "expand_ratio": 0.75,
+    "shrink_ratio": 0.25,
+    "step_tolerance": 1e-12,
+    "loss_change_tolerance": 1e-12
+  },
+  "noisy": {
+    "gradient_tolerance": 1e-06,
+    "step_tolerance": 1e-06,
+    "loss_change_tolerance": 1e-08
+  }
+}

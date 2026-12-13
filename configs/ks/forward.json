@@ -1,0 +1,31 @@
+{
+  "problem": "ks",
+  "mode": "forward",
+  "precision": "float64",
+  "modes": 96,
+  "spatial_points": 384,
+  "time_window": [
+    0.0,
+    1.0
+  ],
+  "control": {
+    "coefficients": [
+      6.25,
+      0.390625,
+      0.00152587890625
+    ]
+  },
+  "quadrature": {
+    "degree": 7,
+    "time_nodes": 8,
+    "slabs_per_unit_time": 100,
+    "spatial_points": 385,
+    "inner_maxiter": 50,
+    "inner_gradient_tolerance": 1e-10,
+    "max_inner_defect": 0.001
+  },
+  "numerical": {
+    "step_rate": 16000,
+    "time_nodes": 16001
+  }
+}

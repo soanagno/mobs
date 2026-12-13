@@ -1,0 +1,18 @@
+{
+  "data/kolmogorov/observations.npz": "3931a73c9bb6b424f91651357cdf2fc361a0c28b8ccf18318bde33b341836a8f",
+  "data/kolmogorov/observations_noise5.npz": "f433d1421ce7d3f498fb67bc078e615308c02eaca0c4ed40791b806fd3358758",
+  "data/kolmogorov/reference.npz": "427c20945c830082805e48220799cd8d67b434d189b11679e273870aebb960d7",
+  "data/ks/clean500_scattered.npz": "f393494b5ad86492eee4bb5888fcdc071056fa39c000cb13b9b17bec6cbb6b34",
+  "data/ks/noise5_500_scattered.npz": "78ebc49008d35befba498101165fd8d6ed92771b6a99caede970a026f4c898b2",
+  "data/ks/reference.npz": "7a417021ebcfb4c7d6cd0fc7098188a1897f3de12e59199ef7e8d3aaec54ac6d",
+  "data/lake/domain.png": "9a028730af36ad177aa8ed1d75e1d723fa8840277cfe361e8a20b4819db4ef6f",
+  "data/lake/gaussian_inlet.npz": "9a8d74a524b0538d82af5c5a367d13ccadd2a1cfacba7139c974da6aa2bd8691",
+  "data/lake/reference.npz": "673c5cc2f5d8d8f577e997f2e51e61ee0caaca85512987d1470469abd483a233",
+  "data/lake/report_times.npy": "5bc954654e320ac0d2a521409fa11bd20a7c705713f8b65aaf8aa348c9616864",
+  "data/lake/stations_clean.npz": "fdc7166d8c93f5c8c13a6010ad3d33fd8e9d7c27edd16309d2b49157f50bf014",
+  "data/lake/stations_noise5.npz": "73b404fb25364cb29b0f9214eaf8add886b0b5f74a0ec865f57203cd2adc35ed",
+  "data/stokes/metadata.json": "8af2fb83c2fe98600b85d88d0e9d7a4c445d848322928903c275b1d2220cf40a",
+  "data/stokes/observations.npz": "69f7fec44cf2ce4c10ae5d84bfa0a0b671b4e7f694001b702a5667c5b2985ff6",
+  "data/stokes/observations_noise5.npz": "e6bbee248a710e2cbf6e4cd4f213946581e38098dcc9beaff534c4724f587d2f",
+  "data/stokes/validation.npz": "22ef8e0339e41d3f2913d0e0e71732ec0bdd342262353b5ce81ccb6fd2d68f16"
+}

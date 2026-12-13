@@ -1,0 +1,56 @@
+{
+  "problem": "lake",
+  "mode": "source",
+  "precision": "float64",
+  "noisy": true,
+  "observations": "data/lake/stations_noise5.npz",
+  "observations_sha256": "73b404fb25364cb29b0f9214eaf8add886b0b5f74a0ec865f57203cd2adc35ed",
+  "parameterization": "log kappa, additive centre (x0, y0), log amplitude, log sigma relative to release.prior",
+  "prefix_ends": [
+    1.0
+  ],
+  "stage_gradient_tolerances": [
+    1e-06
+  ],
+  "outer": {},
+  "release": {
+    "prior": [
+      0.05,
+      -0.007063352609446278,
+      -0.03298655884175588,
+      0.3,
+      0.3
+    ]
+  },
+  "quadrature": {
+    "spatial_degree": 32,
+    "quadrature_order": 120,
+    "slab_edges": [
+      0.0,
+      0.005,
+      0.025,
+      0.1,
+      0.4,
+      0.7,
+      1.0
+    ],
+    "time_degree": 5,
+    "time_nodes": 6,
+    "time_rule": "radau",
+    "inner_gradient_tolerance": 1e-08,
+    "max_inner_defect": 0.01,
+    "sensitivity_tol": 1e-08
+  },
+  "numerical": {
+    "dt": 0.00025
+  },
+  "fem": {
+    "h": 0.16,
+    "dt": 0.005
+  },
+  "noise": {
+    "fraction_of_clean_population_sd": 0.05,
+    "sigma": 0.0036663782969174117,
+    "seed": 20260716
+  }
+}

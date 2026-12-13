@@ -1,0 +1,63 @@
+{
+  "problem": "ks",
+  "mode": "initial_state",
+  "precision": "float64",
+  "noisy": false,
+  "modes": 96,
+  "spatial_points": 384,
+  "coefficients": [
+    6.25,
+    0.390625,
+    0.00152587890625
+  ],
+  "initial_state": {
+    "modes": 8,
+    "prior_amplitudes": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "observations": 500,
+  "sensor_data": "data/ks/clean500_scattered.npz",
+  "sensor_sha256": "f393494b5ad86492eee4bb5888fcdc071056fa39c000cb13b9b17bec6cbb6b34",
+  "prefix_ends": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "stage_gradient_tolerances": [
+    1e-10,
+    1e-10,
+    1e-10
+  ],
+  "outer": {},
+  "quadrature": {
+    "degree": 7,
+    "time_nodes": 8,
+    "slabs_per_unit_time": 100,
+    "spatial_points": 385,
+    "observations_per_slab_capacity": 16,
+    "inner_maxiter": 500,
+    "inner_gradient_tolerance": 1e-10,
+    "max_inner_defect": 0.001,
+    "sensitivity_tol": 1e-07
+  },
+  "numerical": {
+    "step_rate": 16000
+  }
+}

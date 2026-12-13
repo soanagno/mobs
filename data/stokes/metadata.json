@@ -1,0 +1,33 @@
+{
+  "problem": "Steady3D stenosed cylinder Stokes,shape identification",
+  "alpha_true": 0.3,
+  "length": 6.0,
+  "width": 0.6,
+  "viscosity": 1.0,
+  "pressure_drop": 1.0,
+  "boundary": "No-slip wall;zero transverse velocity at inlet/outlet;normal pressure traction1/0",
+  "observations": 300,
+  "components": 3,
+  "noise": false,
+  "seed": 20261024,
+  "observations_inside_all_candidate_shapes": true,
+  "reference": {
+    "method": "Curved3D P2/P1 Taylor-Hood FEM with analytic stenosis pullback",
+    "nrefs": 3,
+    "nz": 40,
+    "tetrahedra": 30720,
+    "velocity_dofs": 132435,
+    "pressure_dofs": 5945,
+    "free_dofs": 120904,
+    "relative_residual_verified_below": 1e-08
+  },
+  "seconds": 213.69976210594177,
+  "timing_note": "Approximate wall time from dataset directory creation through checkpoint export;resolution1second",
+  "reference_solve_including_setup_seconds": 199.47463758988306,
+  "evaluation": {
+    "full_domain_forward_points": 4480,
+    "common_interior_inverse_points": 4480
+  },
+  "training_role": "Only observations.npz enters inverse;validation and truth metadata are evaluation-only",
+  "metadata_recovery": "Reference state,observations and validation completed before JSON rejected a numpy int32. Metadata finalized from immutable saved arrays;no state was rerun or modified. Original running sources archived."
+}

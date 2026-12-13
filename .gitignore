@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Tests and linters
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Benchmark outputs and JAX caches
+results/
+logs/
+.jax_cache/
+jax_cache/
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*:Zone.Identifier

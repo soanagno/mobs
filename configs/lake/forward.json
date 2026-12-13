@@ -1,0 +1,31 @@
+{
+  "problem": "lake",
+  "mode": "forward",
+  "precision": "float64",
+  "incoming": "data/lake/gaussian_inlet.npz",
+  "incoming_sha256": "9a8d74a524b0538d82af5c5a367d13ccadd2a1cfacba7139c974da6aa2bd8691",
+  "diffusivity": 0.1,
+  "quadrature": {
+    "spatial_degree": 32,
+    "quadrature_order": 120,
+    "slab_edges": [
+      0.0,
+      0.005,
+      0.025,
+      0.075,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "time_degree": 7,
+    "time_nodes": 17,
+    "time_rule": "uniform",
+    "inner_gradient_tolerance": 1e-10,
+    "max_inner_defect": 0.01
+  },
+  "numerical": {
+    "dt": 0.00025
+  }
+}

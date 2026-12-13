@@ -1,0 +1,15 @@
+{
+  "problem": "stokes",
+  "mode": "forward",
+  "precision": "float64",
+  "alpha": 0.3,
+  "quadrature": {
+    "inner_gradient_tolerance": 1e-10,
+    "max_inner_defect": 1e-07
+  },
+  "numerical": {
+    "nrefs": 2,
+    "nz": 16,
+    "intorder": 4
+  }
+}
