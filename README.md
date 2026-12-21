@@ -1,5 +1,13 @@
 # MOBS: Meshfree Optimization-Based Solvers
 
+@misc{2612.meshfree-optimization-based-solvers,
+      title={Meshfree Optimization-Based Solvers: Spectral Performance for Forward and Inverse PDE Problems},
+      author={Sokratis J. Anagnostopoulos and Nikolaos Stergiopulos},
+      year={2026},
+      publisher={alphaXiv},
+      url={https://www.alphaxiv.org/abs/2612.meshfree-optimization-based-solvers},
+}
+
 **MOBS (Meshfree Optimization-Based Solvers)** is a compact, self-contained JAX/Python benchmark suite for forward simulation and inverse PDE identification using lifted polynomial/Fourier bases, causal time slabs, exact or matrix-free second-order inner solvers, audited implicit sensitivities, and a shared outer trust-region Gauss-Newton optimizer.
 
 All four manuscript benchmarks—1D chaotic **Kuramoto-Sivashinsky**, 2D irregular-domain **Taal Lake diffusion**, 3D deforming **stenosed-pipe Stokes**, and 2D turbulent **Kolmogorov flow**—are implemented alongside strong conventional comparators (**ETDRK4**, **Crank-Nicolson**, and **curved P2/P1 and P2 `scikit-fem` finite elements**) under strict reference isolation.
