@@ -2,13 +2,15 @@
 
 ## Citation
 
-@misc{2612.meshfree-optimization-based-solvers,
-      title={Meshfree Optimization-Based Solvers: Spectral Performance for Forward and Inverse PDE Problems},
-      author={Sokratis J. Anagnostopoulos and Nikolaos Stergiopulos},
-      year={2026},
-      publisher={alphaXiv},
-      url={[https://www.alphaxiv.org/abs/2612.meshfree-optimization-based-solvers](https://www.alphaxiv.org/pdf/2612.meshfree-optimization-based-solvers)},
+```bibtex
+@misc{anagnostopoulos2026mobs,
+  title     = {Meshfree Optimization-Based Solvers: Spectral Performance for Forward and Inverse {PDE} Problems},
+  author    = {Anagnostopoulos, Sokratis J. and Stergiopulos, Nikolaos},
+  year      = {2026},
+  publisher = {alphaXiv},
+  url       = {https://www.alphaxiv.org/abs/2612.meshfree-optimization-based-solvers},
 }
+```
 
 ## Description
 
