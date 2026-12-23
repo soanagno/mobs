@@ -13,8 +13,31 @@ import mobs  # noqa: F401
 from mobs.core.basis import cheb_2d
 from mobs.core.outer import UnresolvedTrial
 from mobs.core.runtime import ROOT, verified_hash
-import jax
-import jax.numpy as jnp
+
+jax = jnp = _gpu_qr_r = _gpu_stiffness_eigh = None
+
+
+def _load_jax():
+    """Lazily import JAX and compile GPU lake setup helpers so pure-CPU FEM avoids JAX startup."""
+    global jax, jnp, _gpu_qr_r, _gpu_stiffness_eigh
+    if jax is None:
+        import jax as _jax
+        import jax.numpy as _jnp
+
+        jax, jnp = _jax, _jnp
+
+        @jax.jit
+        def _qr_r(mat):
+            return jnp.linalg.qr(mat, mode="r")
+
+        @jax.jit
+        def _stiffness_eigh(dx, dy, map_scale, sqrt_w):
+            gx = sqrt_w * (dx @ map_scale)
+            gy = sqrt_w * (dy @ map_scale)
+            return jnp.linalg.eigh(gx.T @ gx + gy.T @ gy)
+
+        _gpu_qr_r = _qr_r
+        _gpu_stiffness_eigh = _stiffness_eigh
 
 
 def lake_polygon(mask_path=None, smoothing=1.5, simplify=0.0015):
@@ -70,25 +93,12 @@ def _householder_null(vector):
     return np.eye(u.size)[:, 1:] - 2.0 * np.outer(v, v[1:])
 
 
-@jax.jit
-def _gpu_qr_r(mat):
-    """Compute the upper-triangular R factor of a tall weighted basis matrix on GPU."""
-    return jnp.linalg.qr(mat, mode="r")
-
-
-@jax.jit
-def _gpu_stiffness_eigh(dx, dy, map_scale, sqrt_w):
-    """Assemble and diagonalize the weak Dirichlet-energy stiffness matrix on GPU."""
-    gx = sqrt_w * (dx @ map_scale)
-    gy = sqrt_w * (dy @ map_scale)
-    return jnp.linalg.eigh(gx.T @ gx + gy.T @ gy)
-
-
 class LakeProblem:
     """Mass-orthonormal, stiffness-diagonalized zero-mean weak spectral basis on the clipped lake."""
 
     def __init__(self, xy, weights, incoming, *, degree=32):
         """Build the weighted SVD, zero-mass Householder subspace, and stiffness eigenbasis."""
+        _load_jax()
         self.degree = int(degree)
         self.lift_raw = np.asarray(incoming["space_map"]) @ np.asarray(incoming["initial"])
         self.lift_degree = int(incoming["spatial_degree"])
@@ -157,6 +167,7 @@ def release_model(settings):
 
 def release_parameters(prior, q):
     """Map 5-vector optimization offsets q to physical release parameters [kappa, x0, y0, A, sigma]."""
+    _load_jax()
     return jnp.array(
         [
             prior[0] * jnp.exp(q[0]),
@@ -200,6 +211,7 @@ class Release:
 
     def __init__(self, model, xy, weights, prior, *, polygon=None):
         """Precompute quadrature projection weights and compile forward and tangent projectors."""
+        _load_jax()
         self.prior = jnp.asarray(prior, dtype=jnp.float64)
         self.xy = jnp.asarray(xy, dtype=jnp.float64)
         self.weights = jnp.asarray(weights, dtype=jnp.float64)

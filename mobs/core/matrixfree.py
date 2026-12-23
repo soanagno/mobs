@@ -361,13 +361,13 @@ def residual_columns(
         rel0 = jnp.linalg.norm(rem0) / scale
 
         def cond(st):
-            """Continue refinement rounds while relative residual exceeds tolerance."""
-            _, _, rel, r_it, _ = st
-            return (r_it < rounds) & jnp.isfinite(rel) & (rel > tolerance)
+            """Continue refinement rounds while making progress and residual exceeds tolerance."""
+            _, _, rel, r_it, _, progress = st
+            return progress & (r_it < rounds) & jnp.isfinite(rel) & (rel > tolerance)
 
         def body(st):
             """Compute one Krylov normal-equation correction and verify decrease in float64."""
-            phys, rem, rel, r_it, tot_it = st
+            phys, rem, rel, r_it, tot_it, _ = st
             rem_norm = jnp.maximum(jnp.linalg.norm(rem), 1e-300)
             goal = apply_map(
                 scaling, pull_k((rem / rem_norm).astype(cotangent_dtype))[0], transpose=True
@@ -389,14 +389,15 @@ def residual_columns(
                 jnp.where(better, trial_rel, rel),
                 r_it + 1,
                 tot_it + its,
+                better,
             )
 
         return jax.lax.while_loop(
-            cond, body, (phys0, rem0, rel0, jnp.int32(0), jnp.int32(0))
+            cond, body, (phys0, rem0, rel0, jnp.int32(0), jnp.int32(0), jnp.bool_(True))
         )
 
     init_arr = initial if has_warm else jnp.zeros((rhs.shape[0],) + state.shape, state.dtype)
-    physical, _, relative, _, gn_iterations = jax.lax.map(
+    physical, _, relative, _, gn_iterations, _ = jax.lax.map(
         lambda a: solve_col(*a), (init_arr, rhs, denominator)
     )
     work = dict(gn_iterations=gn_iterations)

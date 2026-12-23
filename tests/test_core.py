@@ -376,3 +376,37 @@ def test_outer_fallback_and_reproduce_validation(tmp_path):
     assert not reproduce.completed(kf_dir, kf_job)
     with pytest.raises(RuntimeError):
         reproduce.collect_row(kf_job, tmp_path)
+
+
+def test_pure_cpu_fem_avoids_jax_and_handles_outside_points():
+    """Importing pure-CPU FEM modules must not import JAX, and out-of-mesh points raise UnresolvedTrial."""
+    import subprocess
+    import sys
+    from mobs.cases.stokes.fem import FEMStokesOracle
+    from mobs.core.outer import UnresolvedTrial
+    from mobs.core.runtime import ROOT
+
+    probe = (
+        "import sys; "
+        "import mobs.cases.stokes.fem, mobs.cases.lake.solver; "
+        "assert 'jax' not in sys.modules, 'Unexpected JAX import during pure-CPU FEM load'"
+    )
+    res = subprocess.run(
+        [sys.executable, "-c", probe],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, res.stderr
+
+    class _OutsideModel:
+        def solve(self, alpha):
+            return dict(state=np.zeros(3))
+
+        def locate(self, pts):
+            raise ValueError("1 evaluation points outside curved mesh")
+
+    oracle = FEMStokesOracle(_OutsideModel(), np.zeros((1, 3)), np.zeros((1, 3)))
+    with pytest.raises(UnresolvedTrial):
+        oracle.solve(np.array([0.0]), sensitivities=False)

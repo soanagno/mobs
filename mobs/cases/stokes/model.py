@@ -5,7 +5,6 @@ import numpy as np
 from numpy.polynomial.chebyshev import chebvander
 import mobs  # noqa: F401
 from mobs.core.basis import cheb_basis
-from mobs.core.linear import linear_root
 from mobs.core.outer import (
     StateOracle,
     UnresolvedTrial,
@@ -23,9 +22,20 @@ from mobs.core.runtime import (
     require_backend,
     write_json,
 )
-import jax
-import jax.numpy as jnp
-from jax.scipy.linalg import lu_solve
+
+jax = jnp = lu_solve = linear_root = None
+
+
+def _load_jax():
+    """Lazily import JAX and linear-solve helpers so pure-CPU FEM runs avoid JAX startup overhead."""
+    global jax, jnp, lu_solve, linear_root
+    if jax is None:
+        import jax as _jax
+        import jax.numpy as _jnp
+        from jax.scipy.linalg import lu_solve as _lu_solve
+        from mobs.core.linear import linear_root as _linear_root
+
+        jax, jnp, lu_solve, linear_root = _jax, _jnp, _lu_solve, _linear_root
 
 LENGTH = 6.0
 WIDTH = 0.6
@@ -55,6 +65,7 @@ def pullback(points, alpha):
 
 def _cheb_jax(x, degree):
     """Evaluate 1D Chebyshev polynomials T_k(x) in JAX via three-term recurrence for AD pullback."""
+    _load_jax()
     parts = [jnp.ones_like(x)]
     if degree:
         parts.append(x)
@@ -65,6 +76,7 @@ def _cheb_jax(x, degree):
 
 def assembled_system(model, alpha):
     """Assemble the full symmetric indefinite mixed Stokes saddle-point matrix and load vector."""
+    _load_jax()
     energy, div, rhs = model.system(alpha)
     return jnp.block([[energy, -div.T], [-div, jnp.zeros((model.np, model.np))]]), rhs
 
@@ -83,6 +95,7 @@ class StokesProblem:
         nz=80,
     ):
         """Precompute disk and axial quadrature Gram matrices and JIT-compile mixed system assembly."""
+        _load_jax()
         self.xy_degree = int(xy_degree)
         self.z_degree = int(z_degree)
         self.p_xy_degree = int(p_xy_degree)
@@ -237,6 +250,7 @@ class StokesOracle(StateOracle):
 
     def __init__(self, model, accuracy, out=None):
         """Compile primal LU solve, implicit shape tangent, and observation loss functions."""
+        _load_jax()
         super().__init__(out)
         self.model = model
         self.accuracy = accuracy
@@ -388,6 +402,7 @@ def stokes_uncertainty(fit, count, noisy):
 
 def run_stokes_mobs(out, protocol, mode, started, *, cpu_control=False):
     """Execute forward or inverse 3D stenosed-pipe Stokes using mapped Chebyshev MOBS."""
+    _load_jax()
     require_backend("cpu" if cpu_control else "gpu")
     write_json(out / "execution.json", execution_record())
     proto = dict(protocol)

@@ -41,7 +41,7 @@ MOBS matches comparator field accuracy across all 12 main forward and inverse ta
 
 > **Error metric note:** All rows report space-time/field `global_rl2` (vorticity for Kolmogorov, velocity for Stokes) except the two KS 17-initial-amplitude rows, which report `initial_amplitude_rl2` to match manuscript Table 1 (their field `global_rl2` values are `1.00e-08` clean on $[0,0.2]$ and `1.33e-02` noisy on $[0,1]$).
 >
-> **Lake boundary-fitted P2 FEM + CN comparator:** Available directly via `--method fem` on `lake_source_clean`, `lake_source_noisy`, and `lake_source_forward` (`rL2 ≈ 3.07e-4` on clean data, evaluated by the same isolated CPU evaluator).
+> **Lake boundary-fitted P2 FEM + CN comparator:** Available directly via `--method fem` on `lake_source_clean`, `lake_source_noisy`, and `lake_source_forward` (`rL2 ≈ 3.07e-4` in `0.832 s` clean and `7.97e-4` in `0.737 s` noisy on 1-thread CPU, evaluated by the same isolated CPU evaluator).
 
 ---
 

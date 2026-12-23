@@ -1,11 +1,11 @@
 """Lake diffusion solvers: MOBS batched thin QR, modal Crank-Nicolson, and P2 FEM + Crank-Nicolson."""
 
+import sys
 import time
 import numpy as np
 import scipy.sparse.linalg as spla
 import mobs  # noqa: F401
 from mobs.core.basis import cheb_2d, gauss_time_basis, slab_owner, slab_state, time_basis, time_quadrature
-from mobs.core.linear import causal_scan, scaled_gradient
 from mobs.core.outer import (
     StateOracle,
     UnresolvedTrial,
@@ -33,8 +33,19 @@ from mobs.cases.lake.geometry import (
     release_model,
     validate_release,
 )
-import jax
-import jax.numpy as jnp
+
+jax = jnp = causal_scan = scaled_gradient = None
+
+
+def _load_jax():
+    """Lazily import JAX and scan helpers so pure-CPU P2 FEM+CN runs avoid JAX startup overhead."""
+    global jax, jnp, causal_scan, scaled_gradient
+    if jax is None:
+        import jax as _jax
+        import jax.numpy as _jnp
+        from mobs.core.linear import causal_scan as _causal_scan, scaled_gradient as _scaled_gradient
+
+        jax, jnp, causal_scan, scaled_gradient = _jax, _jnp, _causal_scan, _scaled_gradient
 
 TIME_TOLERANCE = 1e-13
 
@@ -67,17 +78,20 @@ def resolve_edges(quadrature):
 
 def defect_rule(time_degree):
     """Build the independent 2*time_degree+3 Gauss-Legendre rule for off-node defect auditing."""
+    _load_jax()
     return tuple(map(jnp.asarray, gauss_time_basis(time_degree, 2 * time_degree + 3)))
 
 
 def lake_residual(c, inlet, width, kappa, bt, bd, w, lam, force):
     """Evaluate quadrature-weighted modal lake diffusion residuals across all spatial modes."""
+    _load_jax()
     z, zdot = slab_state(c, inlet, width, bt, bd)
     return jnp.sqrt(w)[:, None] * (zdot + kappa * (lam[None] * z + force[None]))
 
 
 def modal_factors(width, kappa, fixed):
     """Compute batched thin QR factorizations for all diagonalized lake modes on one slab width."""
+    _load_jax()
     basis, derivative, weights, rates, _ = fixed
     roots = jnp.sqrt(weights)[:, None]
     matrix = derivative * roots / width + kappa * rates[:, None, None] * basis * roots
@@ -87,6 +101,7 @@ def modal_factors(width, kappa, fixed):
 
 def modal_state(factors, inlet, kappa, fixed):
     """Solve batched modal temporal least-squares problems reusing precomputed thin QR factors."""
+    _load_jax()
     matrix, orthogonal, triangular = factors
     _, _, weights, rates, forcing = fixed
     load = -kappa * (rates * inlet + forcing)[:, None, None] * jnp.sqrt(weights)[:, None]
@@ -178,6 +193,7 @@ class LakeReleaseOracle(StateOracle):
 
     def __init__(self, model, release, obs, protocol, out=None):
         """Precompute temporal quadrature rules, station features, and unique slab-width mappings."""
+        _load_jax()
         super().__init__(out)
         self.model = model
         self.release = release
@@ -390,6 +406,7 @@ class CNReleaseOracle(StateOracle):
 
     def __init__(self, model, release, obs, *, dt=0.00025, out=None, report_times=None):
         """Precompute station modal features and retained reporting steps."""
+        _load_jax()
         super().__init__(out)
         self.model = model
         self.release = release
@@ -731,6 +748,7 @@ def run_lake_forward(out, protocol, method, started, *, slab_limit=None):
         finish(out, summary, dict(status="completed"))
         return summary
 
+    _load_jax()
     require_backend("gpu")
     write_json(out / "execution.json", execution_record())
     setup_started = time.perf_counter()
@@ -866,7 +884,14 @@ def run_lake_source(
     obs, _, _ = load_npz(proto["observations"], proto["observations_sha256"])
     report_times = np.load(ROOT / "data/lake/report_times.npy")
     prefixes = validate_prefixes(proto["prefix_ends"], obs["times"], report_times)
-    write_json(out / "execution.json", execution_record())
+    if method == "fem":
+        write_json(
+            out / "execution.json",
+            dict(device="cpu", backend="numpy/scipy/skfem", interpreter=sys.executable),
+        )
+    else:
+        _load_jax()
+        write_json(out / "execution.json", execution_record())
     prior = np.asarray(proto["release"]["prior"], dtype=np.float64)
     extra_meta = {}
     if method == "fem":

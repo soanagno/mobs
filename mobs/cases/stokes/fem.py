@@ -285,7 +285,10 @@ class FEMStokesOracle(StateOracle):
         alpha, da = shape(q)
         m = self.model
         c = m.solve(alpha)
-        located = m.locate(pullback(self.points, alpha).T)
+        try:
+            located = m.locate(pullback(self.points, alpha).T)
+        except ValueError as exc:
+            raise UnresolvedTrial(str(exc)) from exc
         probe = m.probes(self.points, alpha, located=located)
         velocity = lambda state, matrix: np.column_stack(
             [matrix @ state[a * m.nv : (a + 1) * m.nv] for a in range(3)]
